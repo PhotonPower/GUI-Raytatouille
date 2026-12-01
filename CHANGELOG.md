@@ -6,6 +6,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionen 
 
 Angepasst an Raytatouille 0.8.0 (Tag `v0.8.0`, Commit `451ab4c`); läuft weiter mit 0.7.0 und älter.
 
+### Geändert
+- Getestet mit Raytatouille 1.1.0 (`main`, Commit `74c28e2`); Eintrag in `docs/kompatibilitaet.md`.
+
 ### Hinzugefügt
 - Ansicht System-Datei: Aufklapper **JSON-Schema des Dateiformats** (`rt.schema`, Feature-Flag `schemas`) mit Download der
   vier Schemas und einer Prüfung der Datei gegen das Schema (reines Modul `schema_check`; optionales Paket

@@ -45,6 +45,8 @@ zeigt das Ergebnis unter „Funktionen dieser Bibliotheksversion“.
 
 ## Getestet
 
+- 2026-12-01, Raytatouille `main` (1.1.0 plus 9 Commits, `74c28e2`), Linux, Python 3.13: alle 596 Tests grün;
+  alle Flags vorhanden.
 - 2026-11-22, Raytatouille `main` (0.10.0 plus 21 Commits, `82b0d63`), Linux, Python 3.13: alle Tests
   grün; alle Flags vorhanden. Die Ansichten nutzen die neuen Flags noch nicht; sie sind nur erkannt
   und in der Seitenleiste aufgelistet.
