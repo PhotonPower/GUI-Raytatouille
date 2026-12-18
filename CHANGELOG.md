@@ -6,7 +6,22 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionen 
 
 Angepasst an Raytatouille 0.8.0 (Tag `v0.8.0`, Commit `451ab4c`); läuft weiter mit 0.7.0 und älter.
 
+### Geändert
+- Farbfehler: Die x-Achse des Schaubilds zeigt den Abstand zum paraxialen Fokus der Referenzwellenlänge in µm
+  statt z in mm (kein Achsen-Offset mehr).
+
 ### Hinzugefügt
+- Farbfehler: Ein Haken blendet paraxial, real und min. RMS-Spot im Schaubild gemeinsam aus (Widget-Schlüssel
+  `colour_plot_classic`).
+- Farbfehler: **Best-Fokus aus der Wellenfront** (Z4 = 0 des Zernike-Fits, optional Variante B: kleinster RMS-
+  Wellenfrontfehler) als zweite Bestimmung neben dem geometrischen Best-Fokus: Kennzahl, Marke im Schaubild
+  und Tabellenspalten (Lage, Abstand zur Referenz, RMS-Wellenfront, Strehl). Bei σ < 0,07 λ in allen
+  Wellenlängen (beugungsbegrenzt) Hinweis und hervorgehobene Spalten; Warnhinweis bei `object_na` ohne
+  `"reading": "real"`. Widget-Schlüssel `colour_wf`, `colour_wf_minrms`. Ohne `scipy`.
+- Farbfehler: **Best-Fokus je Wellenlänge** (kleinster RMS-Spotradius, geometrisch, exakt als Minimum der
+  Parabel in z) mit Farblängsfehler als Kennzahl, Marke im Schaubild und Tabelle der Fokuslagen. Rechnet
+  auch bei Systemen, für die Through-Focus an der Abbildungsbedingung abbricht. Widget-Schlüssel
+  `colour_bf_field`, `colour_bf_rings`.
 - Neue Ansicht **Detektorbild**: die Bildfläche wie eine Kamera, mit bis zu 4 Mio. Strahlen und einem
   Pixelraster, dessen Auflösung in x und y frei wählbar ist; Quelle gleichmäßig je Pupillenpunkt oder
   isotrop (je Raumwinkel), Bildfeld automatisch oder frei, Skala linear oder logarithmisch, Farbtabelle.

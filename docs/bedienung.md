@@ -144,6 +144,33 @@ Fokusverschiebung. Auswertungen:
 Feine Gitter rechnen etwa (π/4)·N² Strahlen je Wellenlänge; Systeme mit afokalem Bildraum liefern
 keine PSF und keine MTF.
 
+**Farbfehler:** Farblängsfehler paraxial (Gaußsche Optik) und real (Achsenschnitt des Strahls in der
+gewählten Pupillenzone), dazu zwei Best-Fokus-Bestimmungen je Wellenlänge für das gewählte Feld:
+
+- **Geometrisch:** die Ebene mit dem kleinsten RMS-Spotradius eines hexapolaren Bündels (Ringzahl wählbar,
+  Standard 12). Eine Näherung des Beugungsfokus; bei positiver sphärischer Aberration liegt sie zwischen dem
+  paraxialen Fokus und dem Randstrahl-Fokus. Sie braucht ein Bündel entlang der z-Achse; gefaltete oder
+  gekippte Bildräume meldet die Ansicht als Fehler.
+- **Aus der Wellenfront (Z4 = 0):** die Verschiebung der Bildebene, bei der der Defokus-Koeffizient Z4 (Noll)
+  des Zernike-Fits (37 Terme, Raster 64) null ist; Kipp und Piston gehen nicht ein. Gesucht im Intervall
+  ±10 µm, bei Bedarf verdoppelt bis ±0,1 mm, sonst „n/a“. Je Wellenlänge zeigt die Tabelle die Lage z, den
+  Abstand zur Referenzwellenlänge in µm, den RMS-Wellenfrontfehler σ in λ und den Strehl aus der PSF in
+  dieser Ebene (Raster 128). Der Haken „Variante B“ sucht stattdessen (zusätzlich) die Ebene mit dem
+  kleinsten RMS-Wellenfrontfehler im Fenster ±0,3 µm um die Nullstelle von Z4.
+
+Die x-Achse zeigt den Abstand zum paraxialen Fokus der Referenzwellenlänge in µm (statt z in mm, das matplotlib
+als Offset „1e-5 + 1.7e2“ schreiben würde). Ein Haken über dem Schaubild blendet die drei klassischen Kurven (paraxial, real, min. RMS-Spot) gemeinsam aus;
+die Wellenfront-Kurven bleiben, die Tabelle ändert sich nicht.
+
+Die Wellenfront rechnet mit `mapping_limit = 1` (Prüfung der Pupillenabbildung aus); bei großer NA bricht
+die Analyse sonst ab, weil das System die Sinusbedingung nicht erfüllt. Ist σ bei allen Wellenlängen kleiner
+als 0,07 λ (Maréchal), ist das System beugungsbegrenzt: Der geometrische Best-Fokus ist dann nicht
+aussagekräftig (die äußerste Pupillenzone dominiert den Spot, beim Zeiss 100x/0,95 liegt der Strehl dort
+unter 0,06), die Wellenfront-Spalten werden hervorgehoben und ein Hinweis erscheint. Eine `object_na`-Apertur
+ohne `"reading": "real"` (ab Schema 0.8) erzeugt einen Warnhinweis, weil der Pupillenrand dann nur eine
+kleinere reale NA trifft und alle Fokuslagen verschiebt. Die Nullstellensuche ist in der Oberfläche selbst
+geschrieben (kein `scipy`). Danach der Farbquerfehler.
+
 **Seidel:** Summen S_I bis S_V, C_L, C_T und Beiträge je Fläche; W040 = S_I/8 in Wellen.
 
 Spot, Ray Fans, OPD und Beugung zeigen Warnungen der Bibliothek mit Fläche und Diagnosecode (z. B.

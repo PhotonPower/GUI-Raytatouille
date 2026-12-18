@@ -41,6 +41,12 @@ flowchart TD
 | `layout_geometry` | Lage ebener Flächen im Schnitt, Strahlstücke nach dem letzten Ereignis eines Pfads, gesperrte und offene Bänder einer Ringblende | nein |
 | `detector_image` | Detektorbild: Pupillenpunkte (Sonnenblumenspirale), Bildfeld, Pixelraster, Skalen, Gewichte einer isotropen Quelle | nein |
 | `detector_rays` | Detektorbild: viele Strahlen zur Bildfläche verfolgen (Treffpunkte, Gewichte); braucht `raytatouille`, kein Streamlit | ja |
+| `best_focus` | Best-Fokus eines Strahlbündels: Ebene z mit kleinstem RMS-Spotradius, geschlossene Form (Parabel in z) | nein |
+| `best_focus_rays` | Best-Fokus: Bündel je Wellenlänge zur Bildfläche verfolgen; braucht `raytatouille`, kein Streamlit | ja |
+| `wavefront_focus` | Best-Fokus aus der Wellenfront, reine Teile: Nullstelle von Z4(dz) und beschränktes Minimum (ohne scipy), Maréchal-Grenze, Hinweis zur NA-Lesart | nein |
+| `wavefront_focus_lib` | Best-Fokus aus der Wellenfront: Pupillenfunktion, Zernike-Fit und PSF der Bibliothek je Wellenlänge; braucht `raytatouille`, kein Streamlit | ja |
+| `colour_plot` | Schaubild der Fokuslagen je Wellenlänge, die drei klassischen Kurven gemeinsam abschaltbar (nur matplotlib) | nein |
+| `focus_table` | Tabelle der Fokuslagen je Wellenlänge (paraxial, real, Best-Fokus) | nein |
 | `layout_zoom` | Zoom-Fenster der Layout-Zeichnung: Prüfung eines Ausschnitts, Fenster um die Quelle und vor der Bildebene, Startpunkt und Bildebene aus den Strahlen | nein |
 | `compat` | `Features`: erkennt optionale Funktionen der Bibliothek | ja |
 | `loader` | `make_library`, `make_coatings`, `make_system` mit `st.cache_resource` | ja |
@@ -67,6 +73,7 @@ flowchart TD
   `diff_psf_zoom_rel`, `diff_ee_centre`, `diff_tf_factor`, `diff_tf_range`, `diff_tf_steps`).
 - Weitere Widget-Schlüssel ab 0.8: `jones_grid`, `jones_basis` (Polarisation), `fringe_rings` (Pfade &
   Ghosts), `bundle_points` (Strahlenbündel), `layout_all_paths` (Layout), `layout_truncate_lost` (Layout).
+- Farbfehler: Widget-Schlüssel `colour_bf_field`, `colour_bf_rings` (geometrischer Best-Fokus), `colour_wf`, `colour_wf_minrms` (Best-Fokus aus der Wellenfront), `colour_plot_classic` (klassische Kurven im Schaubild).
 - Detektorbild: Widget-Schlüssel `detimg_field`, `detimg_wl`, `detimg_rays`, `detimg_aim`, `detimg_source`,
   `detimg_nx`, `detimg_ny`, `detimg_square`, `detimg_scale`, `detimg_cmap`, `detimg_manual`, `detimg_reset`,
   `detimg_x0`, `detimg_x1`, `detimg_y0`, `detimg_y1`.
