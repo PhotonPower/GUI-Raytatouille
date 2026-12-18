@@ -23,7 +23,7 @@ def test_wavefront_metric_and_columns_are_shown_by_default(rtt_repo, monkeypatch
     assert not at.exception, [e.value for e in at.exception]
     assert not at.error, [e.value for e in at.error]
     assert any(m.label == "Farblängsfehler Wellenfront (Z4=0)" for m in at.metric)
-    assert any("Strehl im Wellenfront-Bestfokus" in c and "Fokus Best-Fokus (mm)" in c for c in columns(at))
+    assert any("Strehl im Wellenfront-Bestfokus" in c and "Bestfokus geometrisch (mm)" in c for c in columns(at))
     assert not any("Bestfokus Wellenfront min. RMS (mm)" in c for c in columns(at))
 
 
@@ -39,7 +39,7 @@ def test_the_wavefront_part_can_be_switched_off(rtt_repo, monkeypatch):
     at = widget(at, "checkbox", "Best-Fokus aus der Wellenfront (Z4 = 0)").set_value(False).run()
     assert not at.exception, [e.value for e in at.exception]
     assert not any(m.label == "Farblängsfehler Wellenfront (Z4=0)" for m in at.metric)
-    assert any("Fokus Best-Fokus (mm)" in c for c in columns(at))  # the geometric table stays
+    assert any("Bestfokus geometrisch (mm)" in c for c in columns(at))  # the geometric table stays
 
 
 def test_one_switch_hides_the_classic_curves_in_the_plot_without_errors(rtt_repo, monkeypatch):
@@ -49,4 +49,4 @@ def test_one_switch_hides_the_classic_curves_in_the_plot_without_errors(rtt_repo
     at = box.set_value(False).run()
     assert not at.exception, [e.value for e in at.exception]
     assert not at.error
-    assert any("Fokus Best-Fokus (mm)" in c for c in columns(at))  # the table is not affected
+    assert any("Bestfokus geometrisch (mm)" in c for c in columns(at))  # the table is not affected

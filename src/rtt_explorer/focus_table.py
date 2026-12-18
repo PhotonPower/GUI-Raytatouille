@@ -18,9 +18,9 @@ def focus_table(wavelength_um: Sequence[float], paraxial_z: Sequence[float], rea
         "Wellenlänge (µm)": list(wavelength_um),
         "Fokus paraxial (mm)": list(paraxial_z),
         "Fokus real (mm)": list(real_z),
-        "Fokus Best-Fokus (mm)": list(best),
-        "RMS-Spot im Best-Fokus (µm)": list(1000.0 * np.asarray(best_rms_mm, dtype=float)),
-        "Best-Fokus − Referenz (µm)": list(1000.0 * sign * (best - best[reference])),
+        "Bestfokus geometrisch (mm)": list(best),
+        "RMS-Spot (µm)": list(1000.0 * np.asarray(best_rms_mm, dtype=float)),
+        "Bestfokus geometrisch − Referenz (µm)": list(1000.0 * sign * (best - best[reference])),
     })
 
 
